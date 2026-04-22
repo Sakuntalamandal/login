@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master | PRD Implementation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="card">
+            <h2>Welcome to Quiz Master</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login / Register</button>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="card hidden">
+            <header>
+                <h2>Welcome, <span id="user-display">User</span>!</h2>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </header>
+            <div class="stats">
+                <p>Your Best Score: <span id="best-score">0</span></p>
+            </div>
+            <h3>Select Category</h3>
+            <div class="category-list">
+                <button class="category-btn" onclick="startQuiz('General Knowledge')">General Knowledge</button>
+                <button class="category-btn" onclick="startQuiz('Programming')">Programming</button>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="card hidden">
+            <div class="quiz-header">
+                <div class="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <div id="timer">Time: 15s</div>
+            </div>
+            <h3 id="question-text">Question goes here?</h3>
+            <div id="options-container" class="options-grid"></div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="card hidden">
+            <h2>Quiz Completed!</h2>
+            <p>Your Score: <span id="final-score">0</span> / <span id="total-questions">0</span></p>
+            <button onclick="showDashboard()" class="btn-primary">Back to Dashboard</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
